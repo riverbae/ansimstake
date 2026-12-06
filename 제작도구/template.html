@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>안심'S TAKE 제__NO__호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&text=%EC%95%88%EC%8B%AC%27STAKE&display=swap">
+<style>
+__FONTFACE__
+/* layout: 신문 1면 배치(큰 이슈 2/3 + 곁단 1/3, 아래 3·4단) 위에 웹진 카드. 1면은 이번 주 대시보드, 상세는 탭 */
+:root{
+  --bg:#f1f3f7; --card:#ffffff; --ink:#18202e; --sub:#59657a; --line:#e2e6ec; --soft:#f0f2f6; --tagfg:#465063;
+  --accent:#3451d1; --lead:#1d2742; --leadfg:#ffffff; --leadsub:#c9d1e6; --seed:#f5b82e; --seedfg:#7d5200; --seedbg:#fff3d4; --warn:#c2410c;
+  --c-trend:#cf3f24; --c-mag:#6a40e3; --c-sec:#2463dc; --c-adj:#08806f; --c-life:#c2410c; --c-lifebg:#fff1e6;
+  --radius:18px; --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.06);
+  --sans:"Pretendard","Pretendard Variable","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+  --fs:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --card:#181d27; --ink:#e7ebf2; --sub:#a3adbb; --line:#2a313d; --soft:#212734; --tagfg:#c9d0db;
+  --accent:#8aa0ff; --lead:#232d4a; --leadsub:#c9d1e6; --seedfg:#ffcf66; --seedbg:#3a2e12; --warn:#fb923c;
+  --c-trend:#ff8466; --c-mag:#b196ff; --c-sec:#7aa3ff; --c-adj:#4fd6c1; --c-life:#ffa36b; --c-lifebg:#3a2414; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --card:#181d27; --ink:#e7ebf2; --sub:#a3adbb; --line:#2a313d; --soft:#212734; --tagfg:#c9d0db;
+  --accent:#8aa0ff; --lead:#232d4a; --leadsub:#c9d1e6; --seedfg:#ffcf66; --seedbg:#3a2e12; --warn:#fb923c;
+  --c-trend:#ff8466; --c-mag:#b196ff; --c-sec:#7aa3ff; --c-adj:#4fd6c1; --c-life:#ffa36b; --c-lifebg:#3a2414; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{overflow-y:scroll;scrollbar-gutter:stable}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+.sheet{max-width:1200px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* masthead */
+.topline{display:flex;justify-content:center;gap:6px 14px;margin-top:2px;font-size:var(--fs);color:var(--sub);flex-wrap:wrap;font-weight:500}
+.mast{padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.mast h1{font-family:"Gothic A1","Pretendard","Malgun Gothic",sans-serif;font-weight:900;font-size:clamp(36px,5.4vw,58px);letter-spacing:-.03em;margin:0;line-height:1.05}
+.mast .ap{color:var(--accent)}
+.mast .en{font-size:15px;color:var(--sub);font-weight:500}
+.topline .pub::before{content:"·";margin-right:14px;opacity:.6}
+/* tabs */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-areas:". head" "nav main";column-gap:28px;align-items:start}
+.layout>.head{grid-area:head;min-width:0;margin-bottom:22px}
+.layout>.lnb{grid-area:nav;align-self:start}
+.layout>main{grid-area:main;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chips button{font:700 15px var(--sans);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--sub);white-space:nowrap}
+.chips button .n{font-weight:600;margin-left:4px;opacity:.75}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+/* card base */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.03);min-width:0}
+.hov{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;text-align:left;font:inherit;color:inherit;width:100%}
+.hov:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,24,40,.05),0 10px 24px rgba(16,24,40,.10)}
+.hov:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h2.sec{font-size:20px;font-weight:800;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;letter-spacing:-.02em}
+h2.sec small{font-weight:500;font-size:var(--fs);color:var(--sub)}
+.kicker{display:inline-block;align-self:flex-start;font-size:var(--fs);font-weight:700;color:var(--accent);background:rgba(52,81,209,.09);border-radius:6px;padding:1px 8px}
+.s-trend .kicker{color:var(--c-trend);background:rgba(207,63,36,.10)}
+.s-mag .kicker{color:var(--c-mag);background:rgba(106,64,227,.10)}
+.s-sec .kicker{color:var(--c-sec);background:rgba(36,99,220,.10)}
+.s-adj .kicker{color:var(--c-adj);background:rgba(8,128,111,.10)}
+.hl{font-weight:800;margin:10px 0 6px;line-height:1.38;letter-spacing:-.02em;text-wrap:balance}
+.deck{color:var(--sub);font-size:15px}
+.meta{font-size:var(--fs);color:var(--sub);margin-top:auto;padding-top:10px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:var(--fs);background:var(--soft);color:var(--tagfg);padding:1px 9px;border-radius:999px;font-weight:600}
+/* ===== 1면 대시보드 ===== */
+.issue{padding:30px 32px;background:var(--lead);color:var(--leadfg);border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:28px;align-items:center}
+.issue .eyebrow{font-size:15px;font-weight:700;color:var(--seed)}
+.issue h2{font-size:clamp(26px,2.8vw,36px);word-break:keep-all;font-weight:900;letter-spacing:-.03em;margin:8px 0 12px;line-height:1.25;text-wrap:balance}
+.issue p{margin:0;font-size:17px;color:var(--leadsub);max-width:60ch}
+.issue .rel{display:flex;flex-direction:column;gap:8px;border-left:1px solid rgba(255,255,255,.16);padding-left:28px}
+.issue .rh{font-size:var(--fs);font-weight:700;color:var(--leadsub);margin-bottom:2px}
+.issue .rel button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;text-align:left;font:inherit;background:rgba(255,255,255,.08);color:var(--leadfg);border:0;border-radius:12px;padding:11px 14px;cursor:pointer}
+.issue .rel button:hover{background:rgba(255,255,255,.18)}
+.issue .rs{grid-column:1;font-size:var(--fs);color:var(--leadsub)}
+.issue .rt{grid-column:1;font-size:15px;font-weight:700;line-height:1.4}
+.issue .ra{grid-column:2;grid-row:1 / span 2;font-weight:700}
+.block{margin-top:44px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.nums .n{padding:18px 22px}
+.nums .big{font-size:34px;font-weight:900;color:var(--accent);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums .cap{font-size:15px;margin-top:6px}
+.nums .src{font-size:var(--fs);color:var(--sub);margin-top:4px}
+.nums .src a{text-decoration:none}
+.kw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kw button{padding:18px 20px;border:1px solid rgba(0,0,0,.03);background:var(--card);display:flex;flex-direction:column;gap:4px}
+.kw .k{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.kw .k::before{content:"#";color:var(--accent);margin-right:2px}
+.kw .l{font-size:15px;color:var(--sub)}
+.kw .c{font-size:var(--fs);font-weight:700;color:var(--accent);margin-top:6px}
+/* ===== 목록 탭 ===== */
+.story{display:flex;flex-direction:column;padding:18px 20px;border:1px solid rgba(0,0,0,.03);background:var(--card);height:100%}
+.listgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.listgrid .hl{font-size:19px}
+.feature{margin-bottom:14px;padding:26px 28px;background:var(--lead);color:var(--leadfg);border:0}
+.feature .kicker{color:var(--leadfg);background:rgba(255,255,255,.16)}
+.feature .hl{font-size:clamp(24px,3vw,32px)}
+.feature .deck{color:var(--leadsub);font-size:16px}
+.feature .meta{color:var(--leadsub)}
+.feature .tag{background:rgba(255,255,255,.14);color:var(--leadfg)}
+.lnb{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:4px;padding:10px}
+.lnb .lh{font-size:var(--fs);font-weight:700;color:var(--sub);padding:6px 12px 8px}
+.lnb button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font:600 15px var(--sans);color:var(--ink);background:none;border:0;border-radius:10px;padding:11px 12px;cursor:pointer}
+.lnb button:hover{background:var(--soft)}
+.lnb button[aria-current="true"]{background:var(--accent);color:var(--card);font-weight:800}
+.lnb button .c{font-size:var(--fs);opacity:.75;font-variant-numeric:tabular-nums}
+.lnb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tsub{margin-top:36px}
+.tsub:first-child{margin-top:0}
+.lifegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lifegrid .story{padding:16px 18px}
+.lifegrid .hl{font-size:16px}
+.s-life .kicker{color:var(--c-life);background:var(--c-lifebg)}
+.empty{color:var(--sub);font-size:15px;padding:18px 0}
+.subsec{margin-top:30px}
+.seeds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.seed{padding:22px;border-top:5px solid var(--seed)}
+.seed .kicker{color:var(--seedfg);background:var(--seedbg)}
+.seed .hl{font-size:18px}
+.seed .deck{color:var(--ink)}
+.seed .q{font-size:15px;margin:12px 0 0;padding:12px 14px;background:var(--soft);border-radius:12px}
+.seed .q b{color:var(--accent)}
+.seed .from{font-size:var(--fs);color:var(--sub);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seed .from button{font:600 14px var(--sans);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.access-wrap{padding:6px 18px;overflow-x:auto}
+.access{width:100%;border-collapse:collapse;font-size:var(--fs)}
+.access th,.access td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.access tr:last-child td{border-bottom:0}
+.access th{color:var(--sub);font-weight:600}
+.access a{font-weight:700;text-decoration:none;color:var(--c-mag)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(17,24,39,.45);display:none;z-index:10}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--card);z-index:11;transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;padding:calc(34px + env(safe-area-inset-top,0px)) calc(30px + env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 30px;box-shadow:-8px 0 30px rgba(0,0,0,.15);border-radius:22px 0 0 22px}
+.open .scrim{display:block}.open .drawer{transform:none}
+.drawer .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:38px;height:38px;border-radius:50%;font-size:22px;background:var(--soft);border:0;cursor:pointer;color:var(--ink)}
+.drawer .hl{font-size:25px}
+.drawer h4{font-weight:800;font-size:15px;color:var(--ink);margin:22px 0 8px}
+.drawer ul{margin:0;padding-left:18px;font-size:16px}
+.drawer li{margin-bottom:4px}
+.drawer p{font-size:16px;margin:0}
+.hook{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hook div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.hook b{display:block;font-size:var(--fs);color:var(--accent);margin-bottom:4px}
+.go{display:block;text-align:center;margin-top:26px;background:var(--accent);color:var(--card);padding:14px 18px;text-decoration:none;font-weight:800;font-size:16px;border-radius:14px}
+.go:hover{filter:brightness(1.08)}
+.warn{font-size:var(--fs);color:var(--warn);margin-top:10px}
+.rlist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.rlist button{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:none}
+.rlist .hl{font-size:16px;margin:6px 0 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:var(--fs);color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+  .issue{grid-template-columns:1fr;gap:20px}
+  .issue .rel{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
+  .kw,.seeds{grid-template-columns:1fr 1fr}
+  .listgrid{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr;grid-template-areas:"head" "nav" "main";row-gap:14px}
+  .layout>.head{margin-bottom:0}
+  .lnb{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;flex-wrap:wrap;gap:4px;padding:6px;border-radius:14px}
+  .chips{margin-bottom:16px}
+  .lnb .lh{display:none}
+  .lnb button{white-space:nowrap;flex:none;padding:9px 12px}
+  .lifegrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .sheet{padding-block:16px 30px}
+  .block{margin-top:36px}
+  .issue{padding:24px 20px}
+  .kw,.seeds,.nums,.hook,.lifegrid{grid-template-columns:1fr}
+  .drawer{border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="layout">
+    <div class="head">
+      <header class="mast"><h1>안심<span class="ap">'S</span> TAKE</h1><span class="en">'安心'을 통해 얻는 다양한 인사이트, '安心'을 맛있게 구워먹자</span></header>
+    </div>
+    <nav class="lnb card" id="tabs" aria-label="메뉴"></nav>
+    <main id="panels"></main>
+  </div>
+  <footer><span id="foot"></span><span>모든 기사는 원문 링크로 연결됩니다 · 유료 매체는 소개글까지만 요약</span></footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="자세히 보기"><button class="close" id="close" aria-label="닫기">×</button><div id="dbody"></div></aside>
+<script>
+const DATA = __DATA__;
+</script>
+<script>
+(function(){
+const S=DATA.stages, byId={}; DATA.items.forEach(i=>byId[i.id]=i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const of=sec=>DATA.items.filter(i=>sec.includes(i.section));
+const trend=of(['trend']), life=of(['life']), mag=of(['mag']), ind=of(['sec','adj']);
+const SECNAME={trend:'트렌드 · 이슈',life:'트렌드 · 가볍게 보는 요즘',mag:'매거진 산책',sec:'업계 · 보안회사',adj:'업계 · 옆 업종'};
+const tags=i=>(i.stages||[]).length?`<div class="tags">${i.stages.map(k=>`<span class="tag">${esc(S[k])}</span>`).join('')}</div>`:'';
+const meta=i=>`<div class="meta">${esc(i.source)}${i.date?' · '+esc(i.date):''}${i.paid?' · 일부 유료':''}</div>`;
+const story=(i,extra='')=>`<button class="story card hov s-${i.section} ${extra}" data-id="${i.id}">
+  ${i.kicker?`<span class="kicker">${esc(i.kicker)}</span>`:''}<span class="hl">${esc(i.title)}</span>
+  ${i.deck?`<span class="deck">${esc(i.deck)}</span>`:''}${meta(i)}${tags(i)}</button>`;
+document.getElementById('foot').textContent=DATA.footer+' · 발행자 배가람';
+const H=DATA.headline;
+const inS=(i,s)=>s==='all'||(i.stages||[]).includes(s);
+const cnt=s=>trend.concat(life).filter(i=>inS(i,s)).length;
+const panels=[
+ {name:'이번 주',html:()=>`
+  <section class="issue card">
+    <div class="itext"><div class="eyebrow">이번 주의 이슈</div><h2>${esc(H.title)}</h2><p>${esc(H.body)}</p></div>
+    <div class="rel"><div class="rh">관련 기사 ${H.ids.length}</div>${H.ids.map(id=>`<button data-id="${id}"><span class="rs">${esc(byId[id].source)}</span><span class="rt">${esc(byId[id].short||byId[id].title)}</span><span class="ra">→</span></button>`).join('')}</div>
+  </section>
+  <section class="block"><h2 class="sec">숫자로 보는 이번 주</h2>
+    <div class="nums">${DATA.numbers.map(n=>`<div class="n card"><div class="big">${esc(n.big)}</div><div class="cap">${esc(n.cap)}</div><div class="src"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.src)} ↗</a></div></div>`).join('')}</div></section>
+  <section class="block"><h2 class="sec">금주 키워드 <small>누르면 관련 기사</small></h2>
+    <div class="kw">${DATA.keywords.map((k,n)=>`<button class="card hov" data-kw="${n}"><span class="k">${esc(k.k)}</span><span class="l">${esc(k.line)}</span><span class="c">관련 ${k.ids.length}건</span></button>`).join('')}</div></section>`},
+ {name:'트렌드',n:trend.length+life.length,subs:Object.keys(S).map(k=>({label:S[k],n:cnt(k),html:()=>trendHTML(k)}))},
+ {name:'매거진 산책',n:mag.length,subs:[
+   {label:'추천 글',n:mag.length,html:()=>`<h2 class="sec">추천 글 <small>다른 분야의 글에서 '안심' 힌트 찾기</small></h2><div class="listgrid">${mag.map(i=>story(i)).join('')}</div>`},
+   ...(DATA.access?[{label:'매체 지도',n:DATA.access.length,html:()=>`<h2 class="sec">매체 지도 <small>자동 수집 가능 여부</small></h2><div class="access-wrap card"><table class="access"><tr><th>매체</th><th>성격</th><th>자동 수집</th><th>최근 글</th></tr>${DATA.access.map(a=>`<tr><td><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a></td><td>${esc(a.desc)}</td><td>${esc(a.ok)}</td><td>${esc(a.recent)}</td></tr>`).join('')}</table></div>`}]:[])]},
+ {name:'업계 동향',n:ind.length,subs:[
+   {label:'보안회사',n:of(['sec']).length,html:()=>`<h2 class="sec">보안회사 <small>국내 · 해외</small></h2><div class="listgrid">${of(['sec']).map(i=>story(i)).join('')}</div>`},
+   {label:'옆 업종',n:of(['adj']).length,html:()=>`<h2 class="sec">'안심'을 파는 옆 업종 <small>보험 · 통신 · 돌봄 · 금융</small></h2><div class="listgrid">${of(['adj']).map(i=>story(i)).join('')}</div>`}]},
+ {name:'아이디어 씨앗',n:DATA.seeds.length,html:()=>`
+  <h2 class="sec">에스원이라면? <small>회의에서 바로 꺼낼 질문</small></h2>
+  <div class="seeds">${DATA.seeds.map(s=>`<div class="seed card"><span class="kicker">${esc(s.who)}</span><div class="hl">${esc(s.title)}</div><div class="deck">${esc(s.body)}</div>
+    ${s.q?`<p class="q"><b>회의 질문</b> ${esc(s.q)}</p>`:''}<div class="from">근거 ${s.from.map(id=>`<button data-id="${id}">${esc(byId[id].short)}</button>`).join('')}</div></div>`).join('')}</div>`}
+];
+function trendHTML(s){
+  const tl=trend.filter(i=>inS(i,s)), ll=life.filter(i=>inS(i,s));
+  const lead=tl.find(i=>i.id===H.lead)||null, rest=tl.filter(i=>i!==lead);
+  return `<section class="tsub"><h2 class="sec">이번 주 이슈 <small>뉴스로 본 '안심'</small></h2>${lead?story(lead,'feature'):''}${rest.length?`<div class="listgrid">${rest.map(i=>story(i)).join('')}</div>`:(lead?'':'<p class="empty">이번 호에는 이 단계의 이슈 기사가 없어요.</p>')}</section>
+    <section class="tsub"><h2 class="sec">가볍게 보는 요즘 <small>패션 · 맛집 · 도서 · 놀거리</small></h2>${ll.length?`<div class="lifegrid">${ll.map(i=>story(i)).join('')}</div>`:'<p class="empty">이번 호에는 이 단계의 라이프 기사가 없어요.</p>'}</section>`;
+}
+const tabsEl=document.getElementById('tabs'), panelsEl=document.getElementById('panels');
+panels.forEach((P,k)=>{
+  const b=document.createElement('button'); b.dataset.p=k; b.setAttribute('aria-current',k===0); b.id='tab'+k;
+  b.innerHTML=`<span>${esc(P.name)}</span>`+(P.n!=null?`<span class="c">${P.n}</span>`:''); tabsEl.appendChild(b);
+  const p=document.createElement('section'); p.className='panel'+(k===0?' on':''); p.setAttribute('aria-label',P.name);
+  p.innerHTML=P.subs?`<div class="chips">${P.subs.map((s,j)=>`<button data-sub="${j}" aria-pressed="${j===0}">${esc(s.label)}${s.n!=null?`<span class="n">${s.n}</span>`:''}</button>`).join('')}</div><div class="pbody"></div>`:P.html();
+  panelsEl.appendChild(p);
+  if(P.subs) setSub(k,0);
+});
+function setSub(k,j){const p=panelsEl.children[k];
+  [...p.querySelectorAll('.chips button')].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sub===j));
+  p.querySelector('.pbody').innerHTML=panels[k].subs[j].html();}
+function show(k,j){[...tabsEl.children].forEach((b,i)=>b.setAttribute('aria-current',i===k));[...panelsEl.children].forEach((p,i)=>p.classList.toggle('on',i===k));
+  if(panels[k].subs&&j!=null)setSub(k,j);
+  const tb=tabsEl.children[k]; if(tabsEl.scrollWidth>tabsEl.clientWidth)tabsEl.scrollTo({left:tb.offsetLeft-12});
+  window.scrollTo({top:0});}
+const root=document.documentElement, dbody=document.getElementById('dbody');
+function openItem(id){const i=byId[id];if(!i)return;
+  dbody.className='s-'+i.section;
+  dbody.innerHTML=`<span class="kicker">${esc(SECNAME[i.section])}</span>
+  <div class="hl">${esc(i.title)}</div>${meta(i)}${tags(i)}
+  <h4>요약</h4><ul>${(i.summary||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  ${i.why?`<h4>${i.section==='life'?"'안심'으로 읽으면":"왜 '안심' 이슈인가"}</h4><p>${esc(i.why)}</p>`:''}
+  ${(i.hookSec||i.hookNon)?`<h4>에스원 접점</h4><div class="hook"><div><b>보안 쪽</b>${esc(i.hookSec||'-')}</div><div><b>보안 밖</b>${esc(i.hookNon||'-')}</div></div>`:''}
+  ${i.point?`<h4>${esc(i.pointLabel||'우리가 볼 포인트')}</h4><p>${esc(i.point)}</p>`:''}
+  <a class="go" href="${esc(i.url)}" target="_blank" rel="noopener">원문 읽으러 가기 ↗</a>
+  ${i.unverified?'<div class="warn">※ 링크를 직접 열어 확인하지 못한 기사입니다(미확인).</div>':''}`;
+  openDrawer();}
+function openKw(n){const k=DATA.keywords[n];
+  dbody.className=''; dbody.innerHTML=`<span class="kicker">금주 키워드</span><div class="hl">#${esc(k.k)}</div><p>${esc(k.line)}</p>
+  <h4>관련 기사 ${k.ids.length}건</h4><div class="rlist">${k.ids.map(id=>{const i=byId[id];return `<button class="card hov s-${i.section}" data-id="${id}"><span class="kicker">${esc(SECNAME[i.section])}</span><div class="hl">${esc(i.title)}</div></button>`}).join('')}</div>`;
+  openDrawer();}
+let lastFocus=null;
+function openDrawer(){if(!root.classList.contains('open'))lastFocus=document.activeElement;root.classList.add('open');document.getElementById('drawer').scrollTop=0;document.getElementById('close').focus();}
+function close(){root.classList.remove('open');if(lastFocus)lastFocus.focus();}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-id],[data-kw],[data-stage],[data-tab],[data-p],[data-sub]'); if(!t)return;
+  if(t.dataset.id){e.preventDefault();openItem(t.dataset.id);}
+  else if(t.dataset.kw){openKw(+t.dataset.kw);}
+  else if(t.dataset.stage){show(1,Object.keys(S).indexOf(t.dataset.stage));}
+  else if(t.dataset.p){show(+t.dataset.p);}
+  else if(t.dataset.sub){const k=[...panelsEl.children].indexOf(t.closest('.panel'));setSub(k,+t.dataset.sub);}
+  else if(t.dataset.tab){show(+t.dataset.tab);}
+});
+document.getElementById('scrim').onclick=close;document.getElementById('close').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open'))close()});
+})();
+</script>
+</body>
+</html>
