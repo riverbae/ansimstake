@@ -41,9 +41,16 @@ for k in d.get('keywords', []):
 for s in d.get('seeds', []):
     for x in s['from']:
         if x not in ids: errs.append(f"아이디어 '{s['title']}' 에 없는 기사 {x}")
+# 주 단계 = stages 의 첫 번째 값. 기사는 주 단계 화면에만 카드로 나온다.
+for i in d.get('items', []):
+    if i.get('section') in ('trend', 'life') and not (i.get('stages') or []):
+        errs.append(f"{i['id']}: 트렌드 기사는 stages(첫 번째 = 주 단계)가 필요")
+main = lambda sec, st: sum(1 for i in d.get('items', []) if i['section'] == sec and (i.get('stages') or [None])[0] == st)
 for st in STAGES:
-    n = sum(1 for i in d.get('items', []) if i['section'] == 'life' and st in (i.get('stages') or []))
-    if n < 2: errs.append(f'라이프(가볍게 보는 요즘) {st} 단계 {n}건 — 2건 이상 필요')
+    n = main('life', st)
+    if n < 2: errs.append(f'라이프(가볍게 보는 요즘) 주 단계 {st} {n}건 — 2건 이상 필요')
+    n = main('trend', st)
+    if n < 1: errs.append(f'이번 주 이슈 주 단계 {st} {n}건 — 1건 이상 필요')
 if errs:
     print('\n'.join('✗ ' + e for e in errs)); sys.exit(1)
 

@@ -116,6 +116,10 @@ h2.sec small{font-weight:500;font-size:var(--fs);color:var(--sub)}
 .lifegrid .hl{font-size:16px}
 .s-life .kicker{color:var(--c-life);background:var(--c-lifebg)}
 .empty{color:var(--sub);font-size:15px;padding:18px 0}
+.also{margin-top:14px;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:var(--fs)}
+.also .ah{color:var(--sub);font-weight:700;width:100%}
+.also button{font:600 14px var(--sans);color:var(--accent);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.also .as{color:var(--sub);font-weight:400;text-decoration:none}
 .subsec{margin-top:30px}
 .seeds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .seed{padding:22px;border-top:5px solid var(--seed)}
@@ -205,8 +209,11 @@ const story=(i,extra='')=>`<button class="story card hov s-${i.section} ${extra}
   ${i.deck?`<span class="deck">${esc(i.deck)}</span>`:''}${meta(i)}${tags(i)}</button>`;
 document.getElementById('foot').textContent=DATA.footer+' · 발행자 배가람';
 const H=DATA.headline;
-const inS=(i,s)=>s==='all'||(i.stages||[]).includes(s);
-const cnt=s=>trend.concat(life).filter(i=>inS(i,s)).length;
+// 주 단계 = stages[0]. 기사는 주 단계에서만 카드로, 나머지 단계에는 '함께 볼 기사' 한 줄로만 보인다.
+const isMain=(i,s)=>(i.stages||[])[0]===s;
+const isAlso=(i,s)=>!isMain(i,s)&&(i.stages||[]).includes(s);
+const cnt=s=>trend.concat(life).filter(i=>isMain(i,s)).length;
+const also=(arr,s)=>{const a=arr.filter(i=>isAlso(i,s));return a.length?`<div class="also"><span class="ah">다른 단계에서도 볼 만한 기사</span>${a.map(i=>`<button data-id="${i.id}">${esc(i.short||i.title)} <span class="as">· ${esc(S[i.stages[0]])}</span></button>`).join('')}</div>`:'';};
 const panels=[
  {name:'이번 주',html:()=>`
   <section class="issue card">
@@ -230,10 +237,10 @@ const panels=[
     ${s.q?`<p class="q"><b>회의 질문</b> ${esc(s.q)}</p>`:''}<div class="from">근거 ${s.from.map(id=>`<button data-id="${id}">${esc(byId[id].short)}</button>`).join('')}</div></div>`).join('')}</div>`}
 ];
 function trendHTML(s){
-  const tl=trend.filter(i=>inS(i,s)), ll=life.filter(i=>inS(i,s));
+  const tl=trend.filter(i=>isMain(i,s)), ll=life.filter(i=>isMain(i,s));
   const lead=tl.find(i=>i.id===H.lead)||null, rest=tl.filter(i=>i!==lead);
-  return `<section class="tsub"><h2 class="sec">이번 주 이슈 <small>뉴스로 본 '안심'</small></h2>${lead?story(lead,'feature'):''}${rest.length?`<div class="listgrid">${rest.map(i=>story(i)).join('')}</div>`:(lead?'':'<p class="empty">이번 호에는 이 단계의 이슈 기사가 없어요.</p>')}</section>
-    <section class="tsub"><h2 class="sec">가볍게 보는 요즘 <small>패션 · 맛집 · 도서 · 놀거리</small></h2>${ll.length?`<div class="lifegrid">${ll.map(i=>story(i)).join('')}</div>`:'<p class="empty">이번 호에는 이 단계의 라이프 기사가 없어요.</p>'}</section>`;
+  return `<section class="tsub"><h2 class="sec">이번 주 이슈 <small>뉴스로 본 '안심'</small></h2>${lead?story(lead,'feature'):''}${rest.length?`<div class="listgrid">${rest.map(i=>story(i)).join('')}</div>`:(lead?'':'<p class="empty">이번 호에는 이 단계의 이슈 기사가 없어요.</p>')}${also(trend,s)}</section>
+    <section class="tsub"><h2 class="sec">가볍게 보는 요즘 <small>패션 · 맛집 · 도서 · 놀거리</small></h2>${ll.length?`<div class="lifegrid">${ll.map(i=>story(i)).join('')}</div>`:'<p class="empty">이번 호에는 이 단계의 라이프 기사가 없어요.</p>'}${also(life,s)}</section>`;
 }
 const tabsEl=document.getElementById('tabs'), panelsEl=document.getElementById('panels');
 panels.forEach((P,k)=>{
