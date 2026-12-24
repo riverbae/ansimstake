@@ -61,7 +61,10 @@ page = t.replace('__DATA__', data_js).replace('__NO__', str(d['no']))
 
 # Pretendard 부분 글꼴(페이지에 쓰인 글자만 넣음)
 chars = set(page) | set('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.,:;!?\'"()[]{}%+-–—·…→↗×#/&@ ')
-font = os.path.join(os.environ['LOCALAPPDATA'], r'Microsoft\Windows\Fonts\PretendardVariable.ttf')
+if sys.platform == 'darwin':
+    font = os.path.expanduser('~/Library/Fonts/PretendardVariable.ttf')
+else:
+    font = os.path.join(os.environ['LOCALAPPDATA'], r'Microsoft\Windows\Fonts\PretendardVariable.ttf')
 opts = subset.Options(); opts.flavor = 'woff'; opts.layout_features = ['*']; opts.name_IDs = ['*']
 f = TTFont(font); s = subset.Subsetter(opts); s.populate(text=''.join(chars)); s.subset(f)
 tmp = os.path.join(HERE, '_font.woff'); f.flavor = 'woff'; f.save(tmp)
